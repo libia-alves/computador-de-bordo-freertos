@@ -2,7 +2,7 @@
 
 Computador de bordo para máquinas agrícolas (tratores, colheitadeiras, pulverizadores) que reúne a **temperatura do motor**, a **posição e a velocidade pelo GPS**, a **distância percorrida** e a **rotação do motor** em um painel com tela sensível ao toque, e **avisa o operador** quando a temperatura se aproxima de valores críticos.
 
-Projeto da disciplina de Microcontroladores — IFMT, 2026. Professor: Rui Fanaia.
+Projeto da disciplina de Microcontroladores — IFMT, 2026. Professor: Ruy Oliveira.
 
 ![Sistema completo montado](imagens/foto_sistema_completo.png)
 
