@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "author": "Computador de bordo para telemetria agricola",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ili9341-cap-touch", "id": "lcd", "top": -60, "left": 330, "rotate": 90, "attrs": {} },
+
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc", "top": -120, "left": -60, "attrs": { "temperature": "28" } },
+
+    { "type": "wokwi-resistor", "id": "r1", "top": 300, "left": -10, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledVerde", "top": 360, "left": -20, "attrs": { "color": "green", "label": "verde" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 300, "left": 50, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledAmarelo", "top": 360, "left": 40, "attrs": { "color": "yellow", "label": "amarelo" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 300, "left": 110, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledVermelho", "top": 360, "left": 100, "attrs": { "color": "red", "label": "vermelho" } },
+
+    { "type": "wokwi-buzzer", "id": "bz", "top": 330, "left": 180, "attrs": { "volume": "0.1" } },
+
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 230, "left": 340, "attrs": { "color": "blue", "label": "Real / simulacao", "bounce": "0" } },
+    { "type": "wokwi-pushbutton", "id": "btnIR", "top": 230, "left": 470, "attrs": { "color": "black", "label": "Sensor IR (1 volta)", "bounce": "0" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "lcd:VCC", "esp:3V3", "red", [] ],
+    [ "lcd:GND", "esp:GND.1", "black", [] ],
+    [ "lcd:CS", "esp:D5", "orange", [] ],
+    [ "lcd:RST", "esp:D4", "gray", [] ],
+    [ "lcd:D/C", "esp:D2", "violet", [] ],
+    [ "lcd:MOSI", "esp:D32", "blue", [] ],
+    [ "lcd:SCK", "esp:D33", "cyan", [] ],
+    [ "lcd:LED", "esp:3V3", "red", [] ],
+    [ "lcd:MISO", "esp:D35", "green", [] ],
+    [ "lcd:SCL", "esp:D22", "magenta", [] ],
+    [ "lcd:SDA", "esp:D21", "white", [] ],
+
+    [ "ntc:VCC", "esp:3V3", "red", [] ],
+    [ "ntc:GND", "esp:GND.2", "black", [] ],
+    [ "ntc:OUT", "esp:D34", "orange", [] ],
+
+    [ "esp:D25", "r1:1", "green", [] ],
+    [ "r1:2", "ledVerde:A", "green", [] ],
+    [ "ledVerde:C", "esp:GND.1", "black", [] ],
+    [ "esp:D26", "r2:1", "gold", [] ],
+    [ "r2:2", "ledAmarelo:A", "gold", [] ],
+    [ "ledAmarelo:C", "esp:GND.1", "black", [] ],
+    [ "esp:D27", "r3:1", "red", [] ],
+    [ "r3:2", "ledVermelho:A", "red", [] ],
+    [ "ledVermelho:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:D18", "bz:2", "purple", [] ],
+    [ "bz:1", "esp:GND.1", "black", [] ],
+
+    [ "esp:D19", "btn1:2.r", "blue", [] ],
+    [ "btn1:1.r", "esp:GND.2", "black", [] ],
+    [ "esp:D14", "btnIR:2.r", "gray", [] ],
+    [ "btnIR:1.r", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
