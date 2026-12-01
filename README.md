@@ -138,5 +138,4 @@ imagens/                            foto, diagramas e simulação
 ## Autores
 
 - Libia Canhete Alves e Cruz
-- [Integrante 2]
-- [Integrante 3]
+- Rui Fanaia
